@@ -1,0 +1,72 @@
+# For modders
+# What is this really (again)?
+It's a drop-in combination of a mod loader and well manager, written in pure GML, it's designed so you can simply drag this into any Gamemaker project, and have said project ship with mod support
+
+# How to create your own mod!
+The first time you start up a game with RiccyLoader imported, a message is going to appear, telling you that a mods folder got created, along with the path to said folder.
+
+If you skipped the message, it's usually located at either:
+
+`%appdata%\Game Name\mods`
+
+or
+
+`%localappdata%\Game Name\mods`
+
+Enter that directory, and create a new folder, in this folder there are going to be your mods assets.
+
+Firstly though RiccyLoader will run your code in the following order:
+- Init -> Runs at RiccyLoader initialization before anything if exists
+
+Then: 
+- Create -> Runs when mod is toggled on (Gamemaker's create event)
+- Step -> Runs every frame (Gamemaker's step event)
+- Draw & Draw GUI -> Draw sprites (Gamemaker's draw & draw GUI events)
+- Alarms (0-11) -> Alarms (Gamemaker's alarms)
+
+And once you disable the mod:
+- Cleanup -> Runs when you disable the mod
+
+99% of the time cleanup is not required, as the code will automatically clean up your mess (say ds_lists, etc.)
+
+Now create a file which will contain your code, can be anything you want, as an example we are going to create a file simply named "code.gml", and put in it this code:
+
+```gml
+show_message("hi");
+```
+
+Now create a mod.json file, containing this:
+```json
+{
+    "version": "1.0",
+    "runner": "catspeak",
+    "create": "code.gml"
+}
+```
+
+Here is an explanation:
+- Version: Simply indicates which version of RiccyLoader to use
+- Runner: specifies which runtime to use, aka between [GMLive (GML)](https://yellowafterlife.itch.io/gamemaker-live) or [Catspeak](https://www.katsaii.com/catspeak-lang/), for this "tutorial" we are going to use Catspeak, as it's universal. Internally it's referenced as ("gmlive" and "catspeak" respectively)
+
+By default, almost every gamemaker function is exported and works as expected, only the more dangerous ones (such as live_function_add, game_end, directory_delete, etc.) are dummied out and won't work.
+
+And there you have it! Your first mod!
+If the project you target has GML (GMLive) support, simply change "catspeak" to "gmlive".
+
+If you want to add more events, here are the mappings you simply need to add:
+
+| Human friendly name | Internal name you need to add to mod.json |
+| Step | 'step' |
+| Draw | 'draw' |
+| Draw GUI | 'draw_gui' |
+
+Say you want to add the step event, mod.json is now
+
+```json
+{
+    "version": "1.0",
+    "runner": "catspeak",
+    "create": "code.gml",
+    "step": "your_file_name"
+}
+```

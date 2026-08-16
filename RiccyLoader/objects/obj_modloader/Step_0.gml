@@ -1,0 +1,60 @@
+if RICCYLOADER_TOGGLE_KEYBIND_FUNCTION() && RICCYLOADER_CAN_TOGGLE_FUNCTION()
+	toggle_modstate();
+
+switch state{
+	case mod_states.choosing:
+		var up_down = RICCYLOADER_MOVE_KEYBIND_FUNCTION_VERTICALLY();
+		var left_right = RICCYLOADER_MOVE_KEYBIND_FUNCTION_HORIZONTALLY();
+		if up_down != 0
+			trace("YURI");
+			
+		current_selection += up_down
+		page_index += left_right
+		page_index = clamp(page_index, 0, array_length(pages)-1)
+		
+		if current_selection >= array_length(pages[page_index]){
+			page_index++;
+			page_index = clamp(page_index, 0, array_length(pages)-1)
+			fake_selection = 0
+		}else if current_selection < 0{
+			page_index--;
+			page_index = clamp(page_index, 0, array_length(pages)-1)
+			fake_selection = array_length(pages[page_index])-1
+		}
+		if (left_right != 0){
+		
+		}
+		
+		page_index = clamp(page_index, 0, array_length(pages)-1)
+		current_selection = clamp(current_selection, 0, array_length(global.mods)-1)
+		fake_selection = clamp(current_selection, 0, array_length(pages[page_index])-1)
+		
+		enter = RICCYLOADER_ENTER_KEYBIND_FUNCTION();
+		
+		if enter{
+			if !global.mods[current_selection].internal{
+				global.mods[current_selection].enabled = !global.mods[current_selection].enabled
+				var _p = global.mods[current_selection].path_to_mod+"\\ENABLED.txt"
+				if global.mods[current_selection].enabled{
+					if !file_exists(_p){
+						var s = file_text_open_write(_p)
+						file_text_write_string(s, "This is a text file used by RiccyLoader to estabilish whenever a mod has been toggled on or not.\nDo NOT erase this file unless you want to toggle off this mod!")
+						file_text_close(s)
+					}
+					execute_mods_events(mod_execution_events.create_event, current_selection)
+					
+				}else{
+					execute_mods_events(mod_execution_events.cleanup_event, current_selection)
+					if file_exists(_p)
+						file_delete(_p)
+				}
+			}else{
+				global.mods[current_selection].create()
+			}
+		}
+		
+		break
+	case mod_states.running:
+		execute_mods_events(mod_execution_events.step_event)
+		break
+}
