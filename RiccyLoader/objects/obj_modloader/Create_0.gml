@@ -79,25 +79,26 @@ var costants = 	[
 	"os_version",
 	"os_device"
 ]
+			
+trace("RiccyLoader: Initializing enviroment")
 
-trace("initializing enviroments")
 #region CATSPEAK
-if riccyloader_is_catspeak_available{
+if riccyloader_is_catspeak_available && !variable_global_exists("alreadyloaded"){
 	Catspeak.interface.exposeConstant("global")
 	Catspeak.interface.exposeEverythingIDontCareIfModdersCanEditUsersSaveFilesJustLetMeDoThis = true
-	configure_catspeak_assets()
+	configure_catspeak_functions()
 }
 #endregion
 
 #region GMLIVE
-if (riccyloader_is_gmlive_available){
+if (riccyloader_is_gmlive_available && !variable_global_exists("alreadyloaded")){
 	if !instance_exists(asset_get_index(RICCYLOADER_OBJ_GMLIVE_NAME)){
 		with instance_create_depth(0, 0, 0, asset_get_index(RICCYLOADER_OBJ_GMLIVE_NAME)){
-			configure_gmlive_assets()
+			configure_gmlive_functions()
 		}
 	}else{
 		with asset_get_index(RICCYLOADER_OBJ_GMLIVE_NAME){
-			configure_gmlive_assets()
+			configure_gmlive_functions()
 		}
 	}
 }
@@ -105,6 +106,8 @@ if (riccyloader_is_gmlive_available){
 
 
 global.mod_index_processed = noone
+if !variable_global_exists("alreadyloaded"){
+configure_assets()
 // now we remove the evil functions/costants
 for (var i = 0; i < array_length(costants); i++;){
 	var costant = costants[i]
@@ -128,12 +131,12 @@ for (var i = 0; i < array_length(evil); i++;){
 	}
 }
 
-if !variable_global_exists("alreadyloadedhooksmate"){
+trace("RiccyLoader: Loading hooks!");
+global.alreadyloaded = true;
 try{
 	riccyloader_hooks_list();
 	_riccyloader_apply_hooks_noreload();
 }catch(_e){}
-global.alreadyloadedhooksmate = true;
 }
 
 var func;
@@ -142,7 +145,7 @@ current_selection = 0
 curr_page = 0
 
 state = mod_states.running
-trace("setting up all mods now!")
+trace("RiccyLoader: Setting up all mods now!")
 global.mods = []
 pages = []
 var mods_to_run_create_indexes = [];
@@ -151,6 +154,34 @@ if !directory_exists(game_save_id+"mods"){
 	directory_create(game_save_id+"mods")
 	alarm[0] = 15;
 }else{
+	// util
+	// here so it doesn't create conflicts, and we need it literally ONCE
+	// from: https://yal.cc/gamemaker-split-string/
+	/// string_split(:string, delimiter:string):array<string>
+	var _split_string = function(str, delimiter = " "){
+		var s = str, d = delimiter;
+		var rl = ds_list_create();
+		var p = string_pos(d, s), o = 1;
+		var dl = string_length(d);
+		ds_list_clear(rl);
+		if (dl) while (p) {
+		    ds_list_add(rl, string_copy(s, o, p - o));
+		    o = p + dl;
+		    p = string_pos_ext(d, s, o);
+		}
+		ds_list_add(rl, string_delete(s, 1, o - 1));
+		// create an array and store results:
+		var rn = ds_list_size(rl);
+		var rw = array_create(rn);
+		for (p = 0; p < rn; p++) rw[p] = rl[|p];
+		ds_list_destroy(rl)
+		return rw;
+	}
+	var curr_engine_version = _RICCYLOADER_ENGINE_VERSION
+	var _ver_arr = _split_string(curr_engine_version, ".");
+	var major_engine_version = _ver_arr[0]
+	var minor_engine_version = _ver_arr[1]
+
 	// get all directories
 	var mods_dirs = file_find_first("mods\\*", fa_directory)
 	directories = []
@@ -215,7 +246,45 @@ if !directory_exists(game_save_id+"mods"){
 
 		if (is_valid_mod(json)){
 			#region configure and parse mod
+			// version validation check
 			var version = json.version
+			__idx = i
+			__m = valid_mods
+			function show_err(e="Unknown."){
+				show_message(string("Invalid mod: {0}, reason: {1}", __m[__idx], e))
+			}
+			
+			if !is_string(version){
+				show_err("Version written in mod.json is not a string!")
+				break
+			}
+			
+			var ver_arr = _split_string(string(version), ".")
+			
+			if array_length(ver_arr) < 2{
+				show_err("Version written in mod.json is invalid!")
+				break
+			}
+			
+			var do_break = false;
+			try{
+				var _maj = real(ver_arr[0])
+				var _min = real(ver_arr[1])
+			
+				var engine_major = real(major_engine_version)
+				var engine_minor = real(minor_engine_version)
+			
+				if (_maj > engine_major || (_maj == major_engine_version && _min > minor_engine_version)){
+					show_err(string("Version writted in mod.json is too new for this engine: (Mod: {0}.{1}, Engine: {2}.{3})", _maj, _min, major_engine_version, minor_engine_version))
+					do_break = true
+				}
+			}catch(e){
+				show_err("Version writted in mod.json is invalid, as it's not in the \"Major.Minor\" format!")
+				do_break = true
+			}
+			if do_break
+				break
+			
 			var runtime = json.runner
 			if !is_valid_runner(runtime){
 				justendthisalreadyplease(valid_mods, i, json)
@@ -235,7 +304,7 @@ if !directory_exists(game_save_id+"mods"){
 			var alarms =  []
 			var f, init = noone;
 			
-			trace(f+" is a valid mod!!")
+			trace("RiccyLoader: "+f+" is a valid mod!!")
 			
 			if get_value_from_json(json, "create") != noone{
 				if !is_string_empty(json.create){
@@ -429,6 +498,11 @@ var func_empty = function(){}
 var reload_function = function(){
 	for (var i = 0; i < array_length(global.mods)-1; i++;){
 		var _mod = global.mods[i]
+		for (var j = 0; j < array_length(global.mods[i].alarms); j++){
+			_mod.alarms[j] = -1
+		}
+		__exec(mod_execution_events.cleanup_event, i)
+		_mod.mod_globals = {}
 		if str_to_runner(_mod.runtime) != runners.gmlive
 			continue
 		if _mod.create != noone{
@@ -451,7 +525,11 @@ var reload_function = function(){
 			live_snippet_destroy(_mod.alarms_functions[j])
 		}
 	}
+	
 	event_perform(ev_create, ev_create)
+	current_selection = 0
+	fake_selection = 0
+	page_index = 0
 	state = mod_states.choosing
 }
 

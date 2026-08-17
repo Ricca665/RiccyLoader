@@ -13,6 +13,12 @@
 // this returns true if you can toggle the mod manager on or off, otherwise you can't
 #macro RICCYLOADER_CAN_TOGGLE_FUNCTION function(){return true}
 
+// drawing and on cleanup
+#macro RICCYLOADER_DRAW_GUI_START_FUNCTION noone
+#macro RICCYLOADER_DRAW_GUI_END_FUNCTION noone
+
+#macro RICCYLOADER_CLEANUP_FUNCTION noone
+
 function riccyloader_hooks_list(){
 	// place your hooks in here!
 	// every hook can be "queued" up using this function

@@ -1,10 +1,18 @@
 var wh = surface_get_height(application_surface)
-
+var c = c_black
 switch state{
 	case mod_states.choosing:
+		draw_rectangle_color(0, 0, 999999999999, 999999999999, c, c, c, c, false)
+		if RICCYLOADER_DRAW_GUI_START_FUNCTION != noone
+			RICCYLOADER_DRAW_GUI_START_FUNCTION()
+		var s1 = _RICCYLOADER_VERSION
+		var s2 = _RICCYLOADER_ENGINE_VERSION
+		draw_text(0, 0, string("RiccyLoader version {0}", s1));
+		draw_text(0, string_height(" "), string("Engine version: {0}", s2));
+
 		var yy = 120
 		draw_set_colour(c_white)
-		//if (mods_installed){
+		
 		for (var i = 0; i < array_length(pages[page_index]); i++;){
 			if i == fake_selection{
 				draw_set_colour(c_yellow)
@@ -24,15 +32,20 @@ switch state{
 				draw_text_transformed(160, yy+100, enabled, 1.25, 1.25, 0)
 			}
 			yy += 120
-			if yy > wh
-				break
+			//if yy > wh
+			//	break
 			}
 		
 		draw_set_colour(c_white)
+		var scale = 1.25
+		draw_text_transformed(120, yy+string_height(" "), string("Page {0}/{1}", page_index+1, array_length(pages)), scale, scale, 0)
+		
 		//}else{
 		//	draw_text_transformed(120, yy, "No mods installed!", 2, 2, 0)
 		//	draw_text_transformed(120, yy+40, "Please install some mods and reload the game!", 1.25, 1.25, 0)
 		//}
+		if RICCYLOADER_DRAW_GUI_END_FUNCTION != noone
+			RICCYLOADER_DRAW_GUI_END_FUNCTION()
 		break
 	case mod_states.running:
 		execute_mods_events(mod_execution_events.draw_gui_event)

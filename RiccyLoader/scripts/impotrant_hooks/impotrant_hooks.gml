@@ -10,11 +10,11 @@ function instance_destroy_hook(_id_or_object=self.id, execute_event_flag=true){
 	var ret = false
 	with _id_or_object{
 		if object_index == obj_modloader{
-			trace("no mods?")
+			trace("RiccyLoader: no mods?")
 			ret = true
 		}
 		else if object_index == obj_gmlive{
-			trace("no gmlive?")
+			trace("RiccyLoader: no gmlive?")
 			ret = true
 		}
 	}

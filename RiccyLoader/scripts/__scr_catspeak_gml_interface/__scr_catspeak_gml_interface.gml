@@ -2564,7 +2564,27 @@ function __catspeak_get_gml_interface() {
 				db[$ "fa_none"] = fa_none;
 				db[$ "struct_exists"] = method(undefined, struct_exists);
                 db[$ "struct_get"] = method(undefined, struct_get);
-                
+                db[$ "struct_remove"] = method(undefined, struct_remove);
+				db[$ "sprite_add_ext"] = method(undefined, sprite_add_ext);
+
+				db[$ "struct_set"] = method(undefined, struct_set);
+                db[$ "struct_get_names"] = method(undefined, struct_get_names);
+                db[$ "struct_names_count"] = method(undefined, struct_names_count);
+                db[$ "array_contains"] = method(undefined, array_contains);
+				db[$ "array_contains_ext"] = method(undefined, array_contains_ext);
+				db[$ "array_concat"] = method(undefined, array_concat);
+				db[$ "array_first"] = method(undefined, array_first);
+                db[$ "array_last"] = method(undefined, array_last);
+				db[$ "array_get_index"] = method(undefined, array_get_index);
+				db[$ "array_any"] = method(undefined, array_any);
+				
+				db[$ "sprite_add_ext_error_unknown"] = sprite_add_ext_error_unknown;
+                db[$ "sprite_add_ext_error_cancelled"] = sprite_add_ext_error_cancelled;
+                db[$ "sprite_add_ext_error_spritenotfound"] = sprite_add_ext_error_spritenotfound;
+                db[$ "sprite_add_ext_error_loadfailed"] = sprite_add_ext_error_loadfailed;
+                db[$ "sprite_add_ext_error_decompressfailed"] = sprite_add_ext_error_decompressfailed;
+                db[$ "sprite_add_ext_error_setupfailed"] = sprite_add_ext_error_setupfailed;
+				
 				db[$ "_GMLINE_"] = _GMLINE_;
                 db[$ "_GMFILE_"] = _GMFILE_;
                 db[$ "_GMFUNCTION_"] = _GMFUNCTION_;
@@ -2575,24 +2595,16 @@ function __catspeak_get_gml_interface() {
                 db[$ "static_set"] = method(undefined, static_set);
                 db[$ "variable_get_hash"] = method(undefined, variable_get_hash);
                 db[$ "variable_clone"] = method(undefined, variable_clone);
-                db[$ "struct_set"] = method(undefined, struct_set);
-                db[$ "struct_get_names"] = method(undefined, struct_get_names);
-                db[$ "struct_names_count"] = method(undefined, struct_names_count);
-                db[$ "struct_remove"] = method(undefined, struct_remove);
                 db[$ "struct_foreach"] = method(undefined, struct_foreach);
                 db[$ "struct_get_from_hash"] = method(undefined, struct_get_from_hash);
                 db[$ "struct_set_from_hash"] = method(undefined, struct_set_from_hash);
                 db[$ "array_shift"] = method(undefined, array_shift);
                 db[$ "array_shuffle"] = method(undefined, array_shuffle);
                 db[$ "array_shuffle_ext"] = method(undefined, array_shuffle_ext);
-                db[$ "array_get_index"] = method(undefined, array_get_index);
-                db[$ "array_contains"] = method(undefined, array_contains);
-                db[$ "array_contains_ext"] = method(undefined, array_contains_ext);
-                db[$ "array_first"] = method(undefined, array_first);
-                db[$ "array_last"] = method(undefined, array_last);
+                
                 db[$ "array_create_ext"] = method(undefined, array_create_ext);
                 db[$ "array_find_index"] = method(undefined, array_find_index);
-                db[$ "array_any"] = method(undefined, array_any);
+                
                 db[$ "array_all"] = method(undefined, array_all);
                 db[$ "array_foreach"] = method(undefined, array_foreach);
                 db[$ "array_reduce"] = method(undefined, array_reduce);
@@ -2605,7 +2617,7 @@ function __catspeak_get_gml_interface() {
                 db[$ "array_unique_ext"] = method(undefined, array_unique_ext);
                 db[$ "array_reverse"] = method(undefined, array_reverse);
                 db[$ "array_reverse_ext"] = method(undefined, array_reverse_ext);
-                db[$ "array_concat"] = method(undefined, array_concat);
+                
                 db[$ "array_union"] = method(undefined, array_union);
                 db[$ "array_intersection"] = method(undefined, array_intersection);
                 db[$ "handle_parse"] = method(undefined, handle_parse);
@@ -2669,13 +2681,7 @@ function __catspeak_get_gml_interface() {
                 db[$ "audio_sound_get_audio_group"] = method(undefined, audio_sound_get_audio_group);
                 db[$ "texturegroup_get_names"] = method(undefined, texturegroup_get_names);
                 db[$ "room_get_info"] = method(undefined, room_get_info);
-                db[$ "sprite_add_ext"] = method(undefined, sprite_add_ext);
-                db[$ "sprite_add_ext_error_unknown"] = sprite_add_ext_error_unknown;
-                db[$ "sprite_add_ext_error_cancelled"] = sprite_add_ext_error_cancelled;
-                db[$ "sprite_add_ext_error_spritenotfound"] = sprite_add_ext_error_spritenotfound;
-                db[$ "sprite_add_ext_error_loadfailed"] = sprite_add_ext_error_loadfailed;
-                db[$ "sprite_add_ext_error_decompressfailed"] = sprite_add_ext_error_decompressfailed;
-                db[$ "sprite_add_ext_error_setupfailed"] = sprite_add_ext_error_setupfailed;
+                
                 db[$ "font_enable_sdf"] = method(undefined, font_enable_sdf);
                 db[$ "font_get_sdf_enabled"] = method(undefined, font_get_sdf_enabled);
                 db[$ "font_sdf_spread"] = method(undefined, font_sdf_spread);
