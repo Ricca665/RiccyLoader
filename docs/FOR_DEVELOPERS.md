@@ -5,7 +5,7 @@ It's a drop-in combination of a mod loader and manager, written in pure GML, it'
 # How to install
 1. Download the latest yymps package
 2. Drag the yymps package inside of your gamemaker project
-3. Drag the obj_modloader object into an initialization room (preferibly the first room of the game)
+3. Drag the obj_modloader object into an initialization room (preferably the first room of the game)
 
 That's it! Your project now has mod support!
 Now it's time to configure!
@@ -30,3 +30,4 @@ obj_modloader
 
 ## Configure the hooks
 What are hooks? Well to put it simply hooks are little functions that your project exposes to developers
+Instructions are in "scr_riccyloader_CHANGEME", located in the project

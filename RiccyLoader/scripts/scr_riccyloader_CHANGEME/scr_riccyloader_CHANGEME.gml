@@ -1,4 +1,4 @@
-#macro RICCYLOADER_GAME_NAME ""
+#macro RICCYLOADER_GAME_NAME "GAME_NAME"
 #macro RICCYLOADER_OBJ_GMLIVE_NAME "obj_gmlive"
 
 // TO USE THIS, you must make a function that will either return 1 to move forwards in the menu or -1 to move backwards

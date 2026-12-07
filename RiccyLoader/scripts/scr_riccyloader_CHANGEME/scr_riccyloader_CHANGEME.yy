@@ -5,7 +5,7 @@
   "isDnD": false,
   "isCompatibility": false,
   "parent": {
-    "name": "Modding",
-    "path": "folders/Modding.yy",
+    "name": "RiccyLoader",
+    "path": "RiccyLoader.yyp",
   },
 }

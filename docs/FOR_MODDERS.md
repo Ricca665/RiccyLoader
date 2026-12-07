@@ -67,7 +67,7 @@ Say you want to add the step event, mod.json is now
 {
     "version": "1.0",
     "runner": "catspeak",
-    "create": "code.gml",
+    "create": "create.gml",
     "step": "your_file_name.gml"
 }
 ```
@@ -78,4 +78,4 @@ To use one simply do, regardless of the language
 ```gml
 hook_function();
 ```
-With paramters when needed
+With parameters when needed
