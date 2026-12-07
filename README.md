@@ -1,5 +1,5 @@
 # RiccyLoader
-An easy to install and use mod loader & manager.
+An universal, easy to install and use mod loader & manager.
 
 # What is this really?
 It's a drop-in combination of a mod loader and manager, written in pure GML, it's designed so you can simply drag this into any Gamemaker project, and have said project ship with mod support
