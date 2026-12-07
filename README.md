@@ -1,14 +1,14 @@
 # RiccyLoader
-A easy to install and use mod loader & manager.
+An easy to install and use mod loader & manager.
 
 # What is this really?
-It's a drop-in combination of a mod loader and well manager, written in pure GML, it's designed so you can simply drag this into any Gamemaker project, and have said project ship with mod support
+It's a drop-in combination of a mod loader and manager, written in pure GML, it's designed so you can simply drag this into any Gamemaker project, and have said project ship with mod support
 
 # Key Features
 - Easy to install and configure
 - Multiple backends to run yo mods! (GML via GMLive and Catspeak)
 - Ships with a (almost) no hassle hook system and a full UI to manage your mods
-- Automatic sandboxxing and cleanup
+- Automatic sandboxing (sort of, read [docs/SANDBOX.md](docs/SANDBOX.md)) and cleanup
 
 # How to install
 1. Download the latest yymps package
@@ -17,8 +17,13 @@ It's a drop-in combination of a mod loader and well manager, written in pure GML
 
 That's it! Your project now has mod support!
 
-By default this ships with [Catspeak](https://github.com/katsaii/catspeak-lang).
-Now you can see docs\FOR_DEVELOPERS.md to finish setting up your project!
+By default this ships with [Catspeak](https://codeberg.org/katsaii/catspeak-lang).
+Now you can see [docs/FOR_DEVELOPERS.md](docs/FOR_DEVELOPERS.md) to finish setting up your project!
+And [docs/FOR_MODDERS.md](docs/FOR_MODDERS.md) for well modders!
+
+# Thanks to
+YellowAfterLife for GMLive
+Katsaii for Catspeak
 
 # License
 This project ships with the MIT license.

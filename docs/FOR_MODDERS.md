@@ -1,6 +1,6 @@
 # For modders
 # What is this really (again)?
-It's a drop-in combination of a mod loader and well manager, written in pure GML, it's designed so you can simply drag this into any Gamemaker project, and have said project ship with mod support
+It's a drop-in combination of a mod loader and manager, written in pure GML, it's designed so you can simply drag this into any Gamemaker project, and have said project ship with mod support
 
 # How to create your own mod!
 The first time you start up a game with RiccyLoader imported, a message is going to appear, telling you that a mods folder got created, along with the path to said folder.
@@ -48,7 +48,7 @@ Here is an explanation:
 - Version: Simply indicates which version of RiccyLoader to use
 - Runner: specifies which runtime to use, aka between [GMLive (GML)](https://yellowafterlife.itch.io/gamemaker-live) or [Catspeak](https://www.katsaii.com/catspeak-lang/), for this "tutorial" we are going to use Catspeak, as it's universal. Internally it's referenced as ("gmlive" and "catspeak" respectively)
 
-By default, almost every gamemaker function is exported and works as expected, only the more dangerous ones (such as live_function_add, game_end, directory_delete, etc.) are dummied out and won't work.
+By default, almost every gamemaker function is exported and works as expected, only the more dangerous ones (such as live_function_add, game_end, etc.) are dummied out and won't work.
 
 And there you have it! Your first mod!
 If the project you target has GML (GMLive) support, simply change "catspeak" to "gmlive".
@@ -71,3 +71,11 @@ Say you want to add the step event, mod.json is now
     "step": "your_file_name.gml"
 }
 ```
+
+# Hooks
+What are hooks? Well to put it simply hooks are little functions that a game exposes
+To use one simply do, regardless of the language
+```gml
+hook_function();
+```
+With paramters when needed

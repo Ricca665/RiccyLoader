@@ -19,8 +19,7 @@ A runtime is basically what allows you to run and execute the mod's code, intern
 
 By default RiccyLoader ships with [Catspeak](https://www.katsaii.com/catspeak-lang/), you do not need to do any more configuration.
 
-[GMLive](https://yellowafterlife.itch.io/gamemaker-live) (aka the runtime to run GML code) is paid, however allows you to run full GML code.
-Recommended, although not required.
+[GMLive](https://yellowafterlife.itch.io/gamemaker-live) (aka the runtime to run GML code) is paid, however allows you to run full GML code, it IS recommended (as it allows you to just use ordinary GML), although not required.
 The configuration steps are a little bit more complicated, but still easy:
 - Import GMLive's yymps package
 - Create an object called obj_gmlive
@@ -28,3 +27,6 @@ The configuration steps are a little bit more complicated, but still easy:
 Then in your room make sure that the object order is this:
 obj_gmlive
 obj_modloader
+
+## Configure the hooks
+What are hooks? Well to put it simply hooks are little functions that your project exposes to developers
