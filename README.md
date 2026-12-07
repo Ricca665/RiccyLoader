@@ -20,12 +20,13 @@ Keep in mind this is still in beta, expect a LOT of bugs!
 That's it! Your project now has mod support!
 
 By default this ships with [Catspeak](https://codeberg.org/katsaii/catspeak-lang).
+
 Now you can see [docs/FOR_DEVELOPERS.md](docs/FOR_DEVELOPERS.md) to finish setting up your project!
+
 And [docs/FOR_MODDERS.md](docs/FOR_MODDERS.md) for well modders!
 
 # Thanks to
-YellowAfterLife for GMLive
-Katsaii for Catspeak
+YellowAfterLife for GMLive and Katsaii for Catspeak
 
 # License
 This project ships with the MIT license.
