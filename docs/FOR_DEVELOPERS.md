@@ -1,11 +1,11 @@
 # For developers
 # What is this really (again)?
-It's a drop-in combination of a mod loader and well manager, written in pure GML, it's designed so you can simply drag this into any Gamemaker project, and have said project ship with mod support
+It's a drop-in combination of a mod loader and manager, written in pure GML, it's designed so you can simply drag this into any Gamemaker project, and have said project ship with mod support
 
 # How to install
 1. Download the latest yymps package
 2. Drag the yymps package inside of your gamemaker project
-3. Drag the obj_modloader object into an initialization room
+3. Drag the obj_modloader object into an initialization room (preferibly the first room of the game)
 
 That's it! Your project now has mod support!
 Now it's time to configure!
@@ -24,4 +24,7 @@ Recommended, although not required.
 The configuration steps are a little bit more complicated, but still easy:
 - Import GMLive's yymps package
 - Create an object called obj_gmlive
-- TODO
+- Setup your obj_gmlive object normally
+Then in your room make sure that the object order is this:
+obj_gmlive
+obj_modloader
