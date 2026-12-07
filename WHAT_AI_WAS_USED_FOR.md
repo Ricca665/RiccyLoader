@@ -11,7 +11,7 @@ Array polyfills:
 - `array_concat`
 
 *For graphics*:
-Literally just exporting the image I MADE in figma because i don't know how to use figma
+Literally just letting figma AI export the image I MADE (padding + 2 variants, one with transparent background and another with a black background)
 
 *For the documentation*:
 Finishing grammar touches
