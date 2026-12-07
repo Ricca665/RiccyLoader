@@ -1,3 +1,6 @@
+<p align="center">
+  <img src="imgs/RiccyLoader.png" alt="RiccyLoader" width="500">
+</p>
 # RiccyLoader
 An easy to install and use mod loader & manager.
 
