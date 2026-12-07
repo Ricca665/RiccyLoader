@@ -48,7 +48,5 @@ switch state{
 			RICCYLOADER_DRAW_GUI_END_FUNCTION()
 		break
 	case mod_states.running:
-		execute_mods_events(mod_execution_events.draw_gui_event)
-		//draw_text(120, 120, global.mods[0].alarms)
 		break
 }

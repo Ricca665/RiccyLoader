@@ -30,13 +30,13 @@ var evil = [
     "file_rename",
 	
 	// TODO: Implement custom INI parsing for specific mods only
-	"ini_open", // no need to add ini_close if you can't open one
+	"ini_open",
 	"ini_open_from_string",
-	"file_text_open_read", // same here
-	"file_text_open_from_string", // same here
-	"file_text_open_write", // same here
-	"file_text_open_append", // same here
-	"file_bin_open", // same here
+	"file_text_open_read",
+	"file_text_open_from_string",
+	"file_text_open_write",
+	"file_text_open_append",
+	"file_bin_open",
 	"file_copy",
 	"get_open_filename",
 	"get_open_filename_ext",
@@ -149,7 +149,7 @@ trace("RiccyLoader: Setting up all mods now!")
 global.mods = []
 pages = []
 var mods_to_run_create_indexes = [];
-var justendthisalreadyplease = function(valid_mods, i, json){show_message(string("The mod \"{0}\" is invalid.\nReason:\n{1}", valid_mods[i], generate_the_reason_why_my_fucking_mod_isnt_valid(json)))}
+var justendthisalreadyplease = function(valid_mods, i, json){show_message(string("The mod \"{0}\" is invalid.\nReason:\n{1}", valid_mods[i], generate_the_reason_why_my_mod_isnt_valid(json)))}
 if !directory_exists(game_save_id+"mods"){
 	directory_create(game_save_id+"mods")
 	alarm[0] = 15;
@@ -479,7 +479,23 @@ if !directory_exists(game_save_id+"mods"){
 			#endregion
 			
 			if !dontadd{
-				var _mod_constructor = new mod_constructor(version, init_func, create_func, step_func, draw_func, draw_gui_func, cleanup_func, alarm_functions, name, desc, auth, mod_version, false, runtime, valid_mods[i])
+				var _mod_constructor = new mod_constructor(version, {
+					"init_func": init_func, 
+					"create_func": create_func, 
+					"step_func": step_func, 
+					"draw_func": draw_func, 
+					"draw_gui_func": draw_gui_func, 
+					"cleanup_func": cleanup_func, 
+					"alarm_func": alarm_functions, 
+					"name": name,
+					"desc": desc, 
+					"author": auth, 
+					"mod_version": mod_version, 
+					"internal": false, 
+					"runtime": runtime,
+					"mod_index": array_length(global.mods),
+					"path_to_mod": valid_mods[i]
+				})
 				var p = valid_mods[i]+"\\ENABLED.txt"
 				if file_exists(p){
 					_mod_constructor.enabled = true;
@@ -498,6 +514,8 @@ var func_empty = function(){}
 var reload_function = function(){
 	for (var i = 0; i < array_length(global.mods)-1; i++;){
 		var _mod = global.mods[i]
+		if instance_exists(global.mods[i].mod_id)
+			instance_destroy(global.mods[i].mod_id);
 		for (var j = 0; j < array_length(global.mods[i].alarms); j++){
 			_mod.alarms[j] = -1
 		}
@@ -533,7 +551,22 @@ var reload_function = function(){
 	state = mod_states.choosing
 }
 
-var _mod_constructor = new mod_constructor("1.0.0", func_empty, reload_function, func_empty, func_empty, func_empty, func_empty, [], "Reload mods list", "", "", "", true, "gmlive")
+var _mod_constructor = new mod_constructor("1.0.0", {
+					"init_func": func_empty, 
+					"create_func": reload_function, 
+					"step_func": func_empty, 
+					"draw_func": func_empty, 
+					"draw_gui_func": func_empty, 
+					"cleanup_func": func_empty, 
+					"alarm_func": [], 
+					"name": "Reload mod list",
+					"desc": "", 
+					"author": "", 
+					"mod_version": "", 
+					"internal": true, 
+					"runtime": noone, 
+					"path_to_mod": ""
+				});
 array_push(global.mods, _mod_constructor)
 
 page_index = 0

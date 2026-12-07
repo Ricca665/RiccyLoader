@@ -5,8 +5,8 @@ switch state{
 	case mod_states.choosing:
 		var up_down = RICCYLOADER_MOVE_KEYBIND_FUNCTION_VERTICALLY();
 		var left_right = RICCYLOADER_MOVE_KEYBIND_FUNCTION_HORIZONTALLY();
-		if up_down != 0
-			trace("RiccyLoader: YURI");
+		//if up_down != 0
+		//	trace("RiccyLoader: YURI");
 		
 		current_selection += up_down
 		fake_selection += up_down
@@ -82,6 +82,6 @@ switch state{
 		
 		break
 	case mod_states.running:
-		execute_mods_events(mod_execution_events.step_event)
+		
 		break
 }
