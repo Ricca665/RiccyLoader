@@ -2,6 +2,10 @@ var wh = surface_get_height(application_surface)
 var c = c_black
 switch state{
 	case mod_states.choosing:
+		draw_set_halign(fa_left)
+		draw_set_valign(fa_top)
+		draw_set_font(-1);
+
 		draw_rectangle_color(0, 0, 999999999999, 999999999999, c, c, c, c, false)
 		if RICCYLOADER_DRAW_GUI_START_FUNCTION != noone
 			RICCYLOADER_DRAW_GUI_START_FUNCTION()
