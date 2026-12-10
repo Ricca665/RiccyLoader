@@ -47,13 +47,23 @@ try{
 
 var s = []
 try{
-	array_foreach(s, function(){})
+	array_foreach(s, function(a, b){})
 }catch(e){
 	function array_foreach(arr, func){
 		for (var i = 0; i<array_length(arr); i++) {
 		    func(arr[i], i)
 		}
 	}
+}
+try{
+	array_any(s, function(a, b){})
+}catch(e){
+	function array_any(arr, func){
+		for (var i = 0; i<array_length(arr); i++) {
+		    if !func(arr[i], i){return false}
+		}
+	}
+	return true;
 }
 try{
 	array_contains(s, 1);

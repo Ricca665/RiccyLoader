@@ -2578,6 +2578,8 @@ function __catspeak_get_gml_interface() {
 				db[$ "array_get_index"] = method(undefined, array_get_index);
 				db[$ "array_any"] = method(undefined, array_any);
 				
+                db[$ "array_foreach"] = method(undefined, array_foreach);
+				
 				db[$ "sprite_add_ext_error_unknown"] = sprite_add_ext_error_unknown;
                 db[$ "sprite_add_ext_error_cancelled"] = sprite_add_ext_error_cancelled;
                 db[$ "sprite_add_ext_error_spritenotfound"] = sprite_add_ext_error_spritenotfound;
@@ -2606,7 +2608,6 @@ function __catspeak_get_gml_interface() {
                 db[$ "array_find_index"] = method(undefined, array_find_index);
                 
                 db[$ "array_all"] = method(undefined, array_all);
-                db[$ "array_foreach"] = method(undefined, array_foreach);
                 db[$ "array_reduce"] = method(undefined, array_reduce);
                 db[$ "array_filter"] = method(undefined, array_filter);
                 db[$ "array_filter_ext"] = method(undefined, array_filter_ext);
