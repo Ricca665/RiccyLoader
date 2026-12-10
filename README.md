@@ -18,8 +18,7 @@ Keep in mind this is still in beta, expect a LOT of bugs!
 
 # How to install
 Requirements:
-1. brain
-2. A gamemaker version >= 2022.0.1.30
+1. A gamemaker version >= 2022.0.1.30
 
 How to install:
 1. Download the latest yymps package

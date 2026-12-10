@@ -3,6 +3,10 @@
 It's a drop-in combination of a mod loader and manager, written in pure GML, it's designed so you can simply drag this into any Gamemaker project, and have said project ship with mod support
 
 # How to install
+Requirements:
+1. A gamemaker version >= 2022.0.1.30
+
+How to install: 
 1. Download the latest yymps package
 2. Drag the yymps package inside of your gamemaker project
 3. Drag the obj_modloader object into an initialization room (preferably the first room of the game)
