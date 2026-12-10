@@ -80,7 +80,7 @@ var costants = 	[
 	"os_device"
 ]
 			
-trace("RiccyLoader: Initializing enviroment")
+_riccyloader_trace("RiccyLoader: Initializing enviroment")
 
 #region CATSPEAK
 if riccyloader_is_catspeak_available && !variable_global_exists("alreadyloaded"){
@@ -131,7 +131,7 @@ for (var i = 0; i < array_length(evil); i++;){
 	}
 }
 
-trace("RiccyLoader: Loading hooks!");
+_riccyloader_trace("RiccyLoader: Loading hooks!");
 global.alreadyloaded = true;
 try{
 	riccyloader_hooks_list();
@@ -145,7 +145,7 @@ current_selection = 0
 curr_page = 0
 
 state = mod_states.running
-trace("RiccyLoader: Setting up all mods now!")
+_riccyloader_trace("RiccyLoader: Setting up all mods now!")
 global.mods = []
 pages = []
 var mods_to_run_create_indexes = [];
@@ -304,7 +304,7 @@ if !directory_exists(game_save_id+"mods"){
 			var alarms =  []
 			var f, init = noone;
 			
-			trace("RiccyLoader: "+f+" is a valid mod!!")
+			_riccyloader_trace("RiccyLoader: "+f+" is a valid mod!!")
 			
 			if get_value_from_json(json, "create") != noone{
 				if !is_string_empty(json.create){

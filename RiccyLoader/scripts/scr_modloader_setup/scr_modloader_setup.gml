@@ -15,12 +15,12 @@ function __add_ds(ds){
 }
 
 function configure_gmlive_functions(){
-	//trace(object_get_name(object_index))
+	//_riccyloader_trace(object_get_name(object_index))
 	if object_index != _RICCYLOADER_OBJ_GMLIVE{
-		trace("RiccyLoader: WARNING: configure_gmlive_functions used out of scope!")
+		_riccyloader_trace("RiccyLoader: WARNING: configure_gmlive_functions used out of scope!")
 		exit;
 	}else{
-		trace("RiccyLoader: Creating hooks & polyfills for GMLIVE...");
+		_riccyloader_trace("RiccyLoader: Creating hooks & polyfills for GMLIVE...");
 		live_function_add("struct_exists(struct, name)", struct_exists)
 		live_function_add("struct_get(struct, name)", struct_get)
 		live_function_add("struct_set(struct, name)", struct_set)
@@ -258,19 +258,19 @@ function configure_gmlive_functions(){
 			return sprite_add_ext_error_setupfailed
 		})
 
-		trace("RiccyLoader: INDEXING OK For GMLIVE");
+		_riccyloader_trace("RiccyLoader: INDEXING OK For GMLIVE");
 	}
 }
 global.catspeak_function_replacement_list = []
 function configure_catspeak_functions(){
-	//trace(object_get_name(object_index))
+	//_riccyloader_trace(object_get_name(object_index))
 	if object_index != obj_modloader{
-		trace("RiccyLoader: WARNING: configure_catspeak_functions used out of scope!")
+		_riccyloader_trace("RiccyLoader: WARNING: configure_catspeak_functions used out of scope!")
 		exit;
 	}else{
-		trace("RiccyLoader: INDEXING for catspeak...")
+		_riccyloader_trace("RiccyLoader: INDEXING for catspeak...")
 
-		trace("RiccyLoader: Adding CATSPEAK hooks...");
+		_riccyloader_trace("RiccyLoader: Adding CATSPEAK hooks...");
 		function add_catspeak_hook(name, func){
 			array_push(global.catspeak_function_replacement_list, {"name": name, "func": func})
 		}
@@ -456,6 +456,6 @@ function configure_catspeak_functions(){
 			var func = global.catspeak_function_replacement_list[i].func
 			Catspeak.interface.exposeFunction(name, func);
 		}
-		trace("RiccyLoader: CATSPEAK Hooks and indexes OK");
+		_riccyloader_trace("RiccyLoader: CATSPEAK Hooks and indexes OK");
 	}
 }

@@ -6,7 +6,7 @@ switch state{
 		var up_down = RICCYLOADER_MOVE_KEYBIND_FUNCTION_VERTICALLY();
 		var left_right = RICCYLOADER_MOVE_KEYBIND_FUNCTION_HORIZONTALLY();
 		//if up_down != 0
-		//	trace("RiccyLoader: YURI");
+		//	_riccyloader_trace("RiccyLoader: YURI");
 		
 		current_selection += up_down
 		fake_selection += up_down
@@ -59,7 +59,7 @@ switch state{
 					try{
 						execute_mods_events(mod_execution_events.create_event, current_selection)
 					}catch(e){
-						show_message(string("OH SHIT... an internal error has occured, i think that GMLive or similar just spontaneously combusted! idk what to do?????\nError: {0}, stack trace: {1}\n", e.longMessage, function(e){
+						show_message(string("OH SHIT... an internal error has occured, i think that GMLive or similar just spontaneously combusted! idk what to do?????\nError: {0}, stack _riccyloader_trace: {1}\n", e.longMessage, function(e){
 							var s = ""
 							var t = e.stacktrace;
 							for (var i = 0; i < array_length(t); i++){

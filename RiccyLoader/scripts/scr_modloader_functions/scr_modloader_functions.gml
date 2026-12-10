@@ -13,19 +13,17 @@
 #macro _RICCYLOADER_VERSION "1.0.0" // external version aka say changes to UI location etc
 #macro _RICCYLOADER_ENGINE_VERSION "1.0" // internal actual engine version aka say changes to mod.json
 
-//#macro trace repeat (__trace_1(_GMFILE_, ":" + string(_GMLINE_) + ":")) __trace
+//#macro _riccyloader_traceyloader_trace repeat (__trace_1(_GMFILE_, ":" + string(_GMLINE_) + ":")) __trace
 
-#region trace
-try{trace("hi")
-}catch(e){
-function trace() {
+#region _riccyloader_trace
+function _riccyloader_trace() {
     var _msg = "";
     for (var _argi = 0; _argi < argument_count; _argi++) {
         _msg += " " + string(argument[_argi]);
     }
     show_debug_message(_msg);
 }
-}
+
 #endregion
 
 enum mod_states{
@@ -52,7 +50,7 @@ enum runners{
 }
 
 globalvar IS_SANDBOXXED;
-trace("RiccyLoader is starting up!");
+_riccyloader_trace("RiccyLoader is starting up!");
 function mod_constructor(_version, args) constructor{
 	create = args.create_func
 	step = args.step_func
@@ -115,7 +113,7 @@ function mod_constructor(_version, args) constructor{
 function parse_and_compile(str, runner, event){
 	var _runner = str_to_runner(runner)
 	if _runner == undefined
-		return function(){trace("INVALID RUNNER")}
+		return function(){_riccyloader_trace("RiccyLoader: Invalid runner")}
 	else{
 		switch _runner{
 			case runners.gmlive:
@@ -206,7 +204,7 @@ function __cleanup(mod_index){
 		else if ds_exists(ds, ds_type_priority)
 			ds_priority_destroy(ds)
 		else
-			trace("INVALID DS TYPE!", ds, typeof(ds))
+			_riccyloader_trace("Riccyloader: invalid ds type!", ds, typeof(ds))
 	}
 	
 	for (var i = 0; i < array_length(global.mods[mod_index].alarms); i++){
@@ -372,7 +370,7 @@ function __exec(event_type_to_run, mod_index){
 		#endregion
 		
 	if !is_array(global.mods) || !array_equals(global.mods, global_array){ // assume somebody tampered with it
-		trace("RiccyLoader: MODS ARRAY MODIFIED!!")
+		_riccyloader_trace("RiccyLoader: mods array modified!!")
 		if !is_array(global.mods)
 			global.mods = []
 		for (var i = 0; i < array_length(global.mods); i += 1) {
@@ -384,7 +382,7 @@ function __exec(event_type_to_run, mod_index){
 	}
 	
 	if !is_array(hooks) || !array_equals(hooks, hooks_array){ // assume somebody tampered with it
-		trace("RiccyLoader: HOOKS ARRAY MODIFIED!!")
+		_riccyloader_trace("RiccyLoader: hooks array modified!!")
 		if !is_array(hooks)
 			hooks = []
 		for (var i = 0; i < array_length(hooks); i ++) {
@@ -396,7 +394,7 @@ function __exec(event_type_to_run, mod_index){
 	}
 		
 	if !is_array(hooks_queue) || !array_equals(hooks_queue, hooks_queue_array){ // assume somebody tampered with it
-		trace("RiccyLoader: HOOKS QUEUE ARRAY MODIFIED!!")
+		_riccyloader_trace("RiccyLoader: hooks queue array modified !!")
 		if !is_array(hooks_queue)
 			hooks_queue = []
 		for (var i = 0; i < array_length(hooks_queue); i ++) {
@@ -481,11 +479,11 @@ function audio_create_stream_hook(filename){
 			sound = audio_create_stream_base(normalize_path(global.mods[global.mod_index_processed].path_to_mod+"\\"+filename))
 			__add_sound(sound)
 		}catch(e){
-			trace("RiccyLoader: fuck you for parsing an invalid sound")
-			trace("short error", e.message)
-			trace("long error", e.longMessage)
-			trace("script", e.script)
-			trace("stack", e.stacktrace)
+			_riccyloader_trace("RiccyLoader: fuck you for parsing an invalid sound")
+			_riccyloader_trace("RiccyLoader: short error", e.message)
+			_riccyloader_trace("RiccyLoader: long error", e.longMessage)
+			_riccyloader_trace("RiccyLoader: script", e.script)
+			_riccyloader_trace("RiccyLoader: stack", e.stacktrace)
 			sound = noone;
 		}
 		return sound
@@ -634,7 +632,7 @@ function riccyloader_queue_hook_register(hook_name, func, signature_name=""){
 	// if it exists, use it
 	if can_use_is_callable{
 		if !is_callable(func){
-			trace("RiccyLoader: Can't register hook, reason: hook doesn't contain function!")
+			_riccyloader_trace("RiccyLoader: Can't register hook, reason: hook doesn't contain function!")
 			return return_value_in_case_register_unregister_fails
 		}
 	} else{
@@ -642,7 +640,7 @@ function riccyloader_queue_hook_register(hook_name, func, signature_name=""){
 	}
 	
 	if __hook_already_exists(hook_name){
-		trace("RiccyLoader: Can't register hook, reason: there is a hook with the same name!");
+		_riccyloader_trace("RiccyLoader: Can't register hook, reason: there is a hook with the same name!");
 		return return_value_in_case_register_unregister_fails
 	}
 	
@@ -798,7 +796,7 @@ function check_for_avaiable_compilers(){
 	var scr = asset_get_index("GMLive")
 	if scr != 1 && script_exists(scr) && gmlive_obj != -1 && object_exists(gmlive_obj){
 		//if instance_exists(obj_gmlive)
-		trace("RiccyLoader: FOUND GMLIVE");
+		_riccyloader_trace("RiccyLoader: Found gmlive");
 		gmlive_exists = true;
 	}
 #endregion
@@ -807,7 +805,7 @@ function check_for_avaiable_compilers(){
 	var scr_catspeak_codegen_ind = asset_get_index("scr_catspeak_codegen")
 	var scr_catspeak_lang_meow_lexer_ind = asset_get_index("scr_catspeak_lang_meow_lexer")
 	if scr_catspeak_codegen_ind != -1 && scr_catspeak_lang_meow_lexer_ind != -1 && script_exists(scr_catspeak_codegen_ind) && script_exists(scr_catspeak_lang_meow_lexer_ind){
-		trace("RiccyLoader: FOUND CATSPEAK");
+		_riccyloader_trace("RiccyLoader: Found catspeak");
 		catspeak_exists = true;
 	}
 #endregion

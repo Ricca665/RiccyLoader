@@ -17,6 +17,11 @@ Keep in mind this is still in beta, expect a LOT of bugs!
 - Automatic sandboxing (sort of, read [docs/SANDBOX.md](docs/SANDBOX.md)) and cleanup
 
 # How to install
+Requirements:
+1. brain
+2. A gamemaker version >= 2022.0.1.30
+
+How to install:
 1. Download the latest yymps package
 2. Drag the yymps package inside of your gamemaker project
 3. Drag the obj_modloader object into an initialization room
@@ -34,6 +39,8 @@ And [docs/FOR_MODDERS.md](docs/FOR_MODDERS.md) for well modders!
 Before you begin, this project **is NOT vibecoded**, almost everything you see written in here is and was done by a human being.
 
 See the things I used AI for in the appropriate [WHAT_AI_WAS_USED_FOR.md](WHAT_AI_WAS_USED_FOR.md) file before commenting.
+
+# Contribuiting
 
 # Thanks to
 YellowAfterLife for GMLive and Katsaii for Catspeak

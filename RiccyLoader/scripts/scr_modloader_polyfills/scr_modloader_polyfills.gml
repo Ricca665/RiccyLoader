@@ -1,4 +1,4 @@
-trace("RiccyLoader: Loading polyfills...");
+_riccyloader_trace("RiccyLoader: Loading polyfills...");
 var s = {"s":1}
 try{
 	struct_exists(s, "s");
@@ -46,6 +46,15 @@ try{
 }
 
 var s = []
+try{
+	array_foreach(s, function(){})
+}catch(e){
+	function array_foreach(arr, func){
+		for (var i = 0; i<array_length(arr); i++) {
+		    func(arr[i], i)
+		}
+	}
+}
 try{
 	array_contains(s, 1);
 }catch(e){
