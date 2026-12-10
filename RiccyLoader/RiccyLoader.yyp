@@ -29,7 +29,6 @@
     {"id":{"name":"scr_modloader_utils","path":"scripts/scr_modloader_utils/scr_modloader_utils.yy",},"order":6,},
     {"id":{"name":"scr_catspeak_lang_meow_lexer","path":"scripts/scr_catspeak_lang_meow_lexer/scr_catspeak_lang_meow_lexer.yy",},"order":0,},
     {"id":{"name":"scr_modloader_functions","path":"scripts/scr_modloader_functions/scr_modloader_functions.yy",},"order":0,},
-    {"id":{"name":"trace","path":"scripts/trace/trace.yy",},"order":0,},
   ],
   "Options": [
     {"name":"Android","path":"options/android/options_android.yy",},
