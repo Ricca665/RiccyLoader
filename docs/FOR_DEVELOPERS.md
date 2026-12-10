@@ -5,6 +5,7 @@ It's a drop-in combination of a mod loader and manager, written in pure GML, it'
 # How to install
 Requirements:
 1. A gamemaker version >= 2022.0.1.30
+2. (Optional) GMLive
 
 How to install: 
 1. Download the latest yymps package
