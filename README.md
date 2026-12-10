@@ -8,7 +8,7 @@ A universal, easy to install and use mod loader & manager.
 # What is this really?
 It's a drop-in combination of a mod loader and manager, written in pure GML, it's designed so you can simply drag this into any Gamemaker project, and have said project ship with mod support
 
-Keep in mind this is still in beta, expect a LOT of bugs!
+Keep in mind this is still in beta, expect a LOT of bugs and API changes!
 
 # Key Features
 - Easy to install and configure
@@ -38,8 +38,6 @@ And [docs/FOR_MODDERS.md](docs/FOR_MODDERS.md) for well modders!
 Before you begin, this project **is NOT vibecoded**, almost everything you see written in here is and was done by a human being.
 
 See the things I used AI for in the appropriate [WHAT_AI_WAS_USED_FOR.md](WHAT_AI_WAS_USED_FOR.md) file before commenting.
-
-# Contribuiting
 
 # Thanks to
 YellowAfterLife for GMLive and Katsaii for Catspeak
