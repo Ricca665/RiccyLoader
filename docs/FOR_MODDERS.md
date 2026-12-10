@@ -79,3 +79,18 @@ To use one simply do, regardless of the language
 hook_function();
 ```
 With parameters when needed
+
+# To be noted
+Now as you may know some older GameMaker versions may lack certain functions (for example room_get_info)
+Even though this project is meant to support GameMaker versions >= 2022.0.1.30 onwards, it doesn't MEAN that you can't use them.
+First of all, some polyfills (which TL;DR are ports of newer functionality back to old GML) have been written, so for example
+you can use 
+
+```gml
+array_foreach
+```
+
+Even in GameMaker 2022.
+
+ALSO to note the actual version that the GameMaker project runs also matters.
+Say you've got a project where the mod menu shows say a 2024 runtime, that means you aren't bound to 2022 functions anymore, but to functions up to that build included.

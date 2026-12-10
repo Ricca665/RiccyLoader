@@ -11,8 +11,10 @@ switch state{
 			RICCYLOADER_DRAW_GUI_START_FUNCTION()
 		var s1 = _RICCYLOADER_VERSION
 		var s2 = _RICCYLOADER_ENGINE_VERSION
+		var s3 = GM_runtime_version
 		draw_text(0, 0, string("RiccyLoader version {0}", s1));
 		draw_text(0, string_height(" "), string("Engine version: {0}", s2));
+		draw_text(0, string_height(" ")*2, string("Gamemaker version: {0}", s3));
 
 		var yy = 120
 		draw_set_colour(c_white)

@@ -56,9 +56,9 @@ try{
 	}
 }
 try{
-	array_any(s, function(a, b){})
+	array_all(s, function(a, b){})
 }catch(e){
-	function array_any(arr, func){
+	function array_all(arr, func){
 		for (var i = 0; i<array_length(arr); i++) {
 		    if !func(arr[i], i){return false}
 		}
