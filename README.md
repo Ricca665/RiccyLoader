@@ -16,7 +16,7 @@ Keep in mind this is still in beta, expect a LOT of bugs and API changes!
 - Ships with a (almost) no hassle hook system and a full UI to manage your mods
 - Automatic sandboxing (sort of, read [docs/SANDBOX.md](docs/SANDBOX.md)) and cleanup
 
-# How to install
+# Getting started
 Requirements:
 1. A gamemaker version >= 2022.0.1.30
 

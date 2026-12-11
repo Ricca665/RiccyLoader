@@ -2,7 +2,7 @@
 # What is this really (again)?
 It's a drop-in combination of a mod loader and manager, written in pure GML, it's designed so you can simply drag this into any Gamemaker project, and have said project ship with mod support
 
-# How to install
+# Getting started
 Requirements:
 1. A gamemaker version >= 2022.0.1.30
 2. (Optional) GMLive
