@@ -86,6 +86,16 @@ hook_function();
 ```
 With parameters when needed
 
+# Alarms
+Now alarms as of beta4 are now fixed, and work like normal GameMaker alarms
+To add one simply add "alarmN", where N is the number of the alarm from 0 to 11
+Then you can simply use it as a normal alarm
+for example you can set the time for it in another event:
+```gml
+alarm[N] = 60;
+```
+And after 60 seconds the script attacked to alarmN will run
+
 # To be noted
 Now as you may know some older GameMaker versions may lack certain functions (for example room_get_info)
 Even though this project is meant to support GameMaker versions >= 2022.0.1.30 onwards, it doesn't MEAN that you can't use them.
