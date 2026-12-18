@@ -48,7 +48,13 @@ Here is an explanation:
 - Version: Simply indicates which version of RiccyLoader to use
 - Runner: specifies which runtime to use, aka between [GMLive (GML)](https://yellowafterlife.itch.io/gamemaker-live) or [Catspeak](https://www.katsaii.com/catspeak-lang/), for this "tutorial" we are going to use Catspeak, as it's universal. Internally it's referenced as ("gmlive" and "catspeak" respectively)
 
-By default, almost every gamemaker function is exported and works as expected, only the more dangerous ones (such as live_function_add, game_end, etc.) are dummied out and won't work.
+By default, almost every gamemaker function is exported and works as expected, only the more dangerous ones (such as live_function_add, game_end, etc.) are dummied out and won't work IF `RICCYLOADER_SECURE_MODE` is set to "true".
+You can check it by simply doing
+```gml
+if !RICCYLOADER_SECURE_MODE{ // only runs in non-secure enviroments
+    game_end(); 
+}
+```
 
 And there you have it! Your first mod!
 If the project you target has GML (GMLive) support, simply change "catspeak" to "gmlive".
@@ -59,7 +65,7 @@ If you want to add more events, here are the mappings you simply need to add:
 | Step  | 'step'    |
 | Draw | 'draw'     |
 | Draw GUI    | 'draw_gui'    |
-
+| Alarms    | 'alarm{0-11}'    |
 
 Say you want to add the step event, mod.json is now
 
