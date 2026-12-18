@@ -22,7 +22,7 @@ Then:
 - Create -> Runs when mod is toggled on (Gamemaker's create event)
 - Step -> Runs every frame (Gamemaker's step event)
 - Draw & Draw GUI -> Draw sprites (Gamemaker's draw & draw GUI events)
-- Alarms (0-11) -> Alarms (Gamemaker's alarms) (probably broken for now)
+- Alarms (0-11) -> Alarms (Gamemaker's alarms)  ~~(probably broken for now)~~ nvm fixed and now they work like ordinary GameMaker alarms.
 
 And once you disable the mod:
 - Cleanup -> Runs when you disable the mod
