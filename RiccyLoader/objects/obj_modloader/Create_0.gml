@@ -6,7 +6,6 @@
 // 4. Parse, compile and cache all files
 // 5. Sort them in pages of 3
 // 6. Execute the init functions (if it exists)
-#macro IDE parameter_count() ==3 && string_count("GMS2TEMP",parameter_string(2))
 fake_selection = 0
 var evil = [
 	// functions
@@ -29,7 +28,7 @@ var evil = [
 	"game_restart", // since you can make a softlock
     "file_rename",
 	
-	// TODO: Implement custom INI parsing for specific mods only
+	// TODO: Implement custom INI parsing & File parsing for specific mods only
 	"ini_open",
 	"ini_open_from_string",
 	"file_text_open_read",
@@ -60,11 +59,8 @@ var evil = [
 	"live_function_add", 
 	"live_function_remove",
 	"exception_unhandled_handler",
-	"os_get_info",
-	"os_get_region",
 	"os_request_permission",
 	"os_set_orientation_lock",
-	"os_browser",
 	"mac_refresh_receipt_validation", // felt like it
 	
 	// mod stuff
@@ -77,7 +73,10 @@ var evil = [
 
 var costants = 	[
 	"os_version",
-	"os_device"
+	"os_device",
+	"os_browser",
+	"os_get_info",
+	"os_get_region",
 ]
 			
 _riccyloader_trace("RiccyLoader: Initializing enviroment")
@@ -108,25 +107,28 @@ if (riccyloader_is_gmlive_available && !variable_global_exists("alreadyloaded"))
 global.mod_index_processed = noone
 if !variable_global_exists("alreadyloaded"){
 configure_assets()
-// now we remove the evil functions/costants
-for (var i = 0; i < array_length(costants); i++;){
-	var costant = costants[i]
-	if riccyloader_is_catspeak_available
-		Catspeak.interface.addBanList(costant);
-	if riccyloader_is_gmlive_available{
-		with _RICCYLOADER_OBJ_GMLIVE{
-			live_constant_add(costant, undefined)
+
+if !RICCYLOADER_SECURE_MODE{
+	// now we remove the evil functions/costants
+	for (var i = 0; i < array_length(costants); i++;){
+		var costant = costants[i]
+		if riccyloader_is_catspeak_available
+			Catspeak.interface.addBanList(costant);
+		if riccyloader_is_gmlive_available{
+			with _RICCYLOADER_OBJ_GMLIVE{
+				live_constant_add(costant, undefined)
+			}
 		}
 	}
-}
 
-for (var i = 0; i < array_length(evil); i++;){
-	var func = evil[i]
-	if riccyloader_is_catspeak_available
-		Catspeak.interface.addBanList(func);
-	if riccyloader_is_gmlive_available{
-		with _RICCYLOADER_OBJ_GMLIVE{
-			live_function_add(func+"()", function(){show_message("nice try....")})
+	for (var i = 0; i < array_length(evil); i++;){
+		var func = evil[i]
+		if riccyloader_is_catspeak_available
+			Catspeak.interface.addBanList(func);
+		if riccyloader_is_gmlive_available{
+			with _RICCYLOADER_OBJ_GMLIVE{
+				live_function_add(func+"()", function(){show_message("nice try....")})
+			}
 		}
 	}
 }
@@ -149,7 +151,9 @@ _riccyloader_trace("RiccyLoader: Setting up all mods now!")
 global.mods = []
 pages = []
 var mods_to_run_create_indexes = [];
-var justendthisalreadyplease = function(valid_mods, i, json){show_message(string("The mod \"{0}\" is invalid.\nReason:\n{1}", valid_mods[i], generate_the_reason_why_my_mod_isnt_valid(json)))}
+var generate_generic_mod_invalid_reason = function(valid_mods, i, json){
+	show_message(string("The mod \"{0}\" is invalid.\nReason:\n{1}", valid_mods[i], generate_the_reason_why_my_mod_isnt_valid(json)))
+}
 if !directory_exists(game_save_id+"mods"){
 	directory_create(game_save_id+"mods")
 	alarm[0] = 15;
@@ -178,10 +182,10 @@ if !directory_exists(game_save_id+"mods"){
 		return rw;
 	}
 	var curr_engine_version = _RICCYLOADER_ENGINE_VERSION
+	_riccyloader_trace("Code is compiled: "+(code_is_compiled() ? "Yes" : "No"))
 	var _ver_arr = _split_string(curr_engine_version, ".");
 	var major_engine_version = _ver_arr[0]
 	var minor_engine_version = _ver_arr[1]
-
 	// get all directories
 	var mods_dirs = file_find_first("mods\\*", fa_directory)
 	directories = []
@@ -199,7 +203,6 @@ if !directory_exists(game_save_id+"mods"){
 	while i < array_length(directories){
 		var files = file_find_first("mods\\"+directories[i]+"\\*", fa_none)	
 		var exists = false
-		
 		while files != ""{
 			if files == "mod.json"{
 				exists = true
@@ -216,11 +219,10 @@ if !directory_exists(game_save_id+"mods"){
 		}
 		i++;
 	}
-	//show_debug_message(valid_mods)
+	
 	var len = array_length(valid_mods)
 	for (var i = 0; i < len; i++){
 		var file = file_find_first(valid_mods[i]+"\\*", fa_none)
-		
 		var create = noone;
 		var step = noone;
 		var draw = noone;
@@ -245,7 +247,7 @@ if !directory_exists(game_save_id+"mods"){
 		//show_debug_message(json_stringify(json, true))
 
 		if (is_valid_mod(json)){
-			#region configure and parse mod
+			// configure and parse mod
 			// version validation check
 			var version = json.version
 			__idx = i
@@ -287,7 +289,7 @@ if !directory_exists(game_save_id+"mods"){
 			
 			var runtime = json.runner
 			if !is_valid_runner(runtime){
-				justendthisalreadyplease(valid_mods, i, json)
+				generate_generic_mod_invalid_reason(valid_mods, i, json)
 				break
 			}
 			var create_func = noone
@@ -357,12 +359,15 @@ if !directory_exists(game_save_id+"mods"){
 					draw_gui = json.draw_gui
 			}
 			
-			for (var fuckingalarmhelp = 0; fuckingalarmhelp <= 12; fuckingalarmhelp++;){
-				var n = string("alarm{0}", fuckingalarmhelp)
+			for (var __alarm = 0; __alarm <= 12; __alarm++;){
+				var n = string("alarm{0}", __alarm)
 				if get_value_from_json(json, n) != noone{
 					var val = struct_get(json, n)
 					if !is_string_empty(val)
-						array_push(alarms, val)
+						array_push(alarms, {
+							"file": val,
+							"index": __alarm
+						})
 				}
 			}
 
@@ -433,16 +438,21 @@ if !directory_exists(game_save_id+"mods"){
 			var alarm_functions = []
 			var verity;
 			for (var _alarm = 0; _alarm < array_length(alarms); _alarm++;){
-				var p = valid_mods[i]+"\\"+alarms[_alarm]
+				var p = valid_mods[i]+"\\"+alarms[_alarm].file
 				if file_exists(p){
 					f = read_file(p)
-					verity = parse_and_compile(f, runtime, string("alarm {0}", _alarm))
-					array_push(alarm_functions, verity)
+					verity = parse_and_compile(f, runtime, string("alarm {0}", alarms[_alarm].file))
+					array_push(alarm_functions, {"mod_function": verity, "index": alarms[_alarm].index})
 				}else{
 					show_message(string("alarm {0} event \"{1}\" doesn't exist", _alarm, p))
 				}
 			}
+			// okay so we NEED to separate noone from undefined
+			// when the runner you want to use isn't found it will return undefined!
 			
+			// now here is the thing
+			// we know somewhere it didn't like our functions, however we don't know the runner... *yet*
+			// just check for the runner, warn the user that the mod won't work and yeah
 			var alarms_itsjoeover = false
 			for (var _alarms = 0; _alarms < array_length(alarm_functions); _alarms++){
 				if alarm_functions[_alarms] == undefined{
@@ -451,12 +461,6 @@ if !directory_exists(game_save_id+"mods"){
 				}
 			}
 			
-			// okay so we NEED to separate noone from undefined
-			// when the runner you want to use isn't found it will return undefined!
-			
-			// now here is the thing
-			// we know somewhere it didn't like our functions, however we don't know the runner... *yet*
-			// just check for the runner, warn the user that the mod won't work and yeah
 			var dontadd = false;
 			if create_func == undefined || step_func == undefined || cleanup_func == undefined || draw_func == undefined || draw_gui_func == undefined || init_func == undefined || alarms_itsjoeover{
 				var _runner = str_to_runner(runtime)
@@ -475,7 +479,6 @@ if !directory_exists(game_save_id+"mods"){
 				}
 				dontadd = true;
 			}
-			#endregion
 			#endregion
 			
 			if !dontadd{
@@ -505,7 +508,7 @@ if !directory_exists(game_save_id+"mods"){
 						
 			}
 		}else{
-			justendthisalreadyplease(valid_mods, i, json)
+			generate_generic_mod_invalid_reason(valid_mods, i, json)
 		}
 	}
 }
@@ -538,9 +541,9 @@ var reload_function = function(){
 		if _mod.draw_gui != noone{
 			live_snippet_destroy(_mod.draw_gui)
 		}
-		for (var j = 0; j < array_length(global.mods[i].alarms); j++){
-			_mod.alarms[j] = -1
-			live_snippet_destroy(_mod.alarms_functions[j])
+		for (var j = 0; j < array_length(global.mods[i].alarms_functions); j++){
+			if _mod.alarms_functions[j] != noone
+				live_snippet_destroy(_mod.alarms_functions[j].mod_function)
 		}
 	}
 	
@@ -567,6 +570,7 @@ var _mod_constructor = new mod_constructor("1.0.0", {
 					"runtime": noone, 
 					"path_to_mod": ""
 				});
+				
 array_push(global.mods, _mod_constructor)
 
 page_index = 0
@@ -597,6 +601,7 @@ while (array_length(mods_temp) > 0){
 }
 
 global.mod_index_processed = noone
+
 for (var fa = 0; fa < array_length(global.mods)-1; fa++){
 	global.mod_index_processed = fa
 	__exec(mod_execution_events.init_event, fa)

@@ -37,6 +37,7 @@ enum mod_execution_events{
 	draw_event = 2,
 	draw_gui_event = 3,
 	cleanup_event = 4,
+	alarm_event = 5,
 }
 
 enum hook_registering_states{
@@ -98,11 +99,12 @@ function mod_constructor(_version, args) constructor{
 	path_to_mod = args.path_to_mod
 	if !internal{
 		mod_id = instance_create_depth(0, 0, 0, obj_modobj, {
-			"createfunc"   : create,
-			"stepfunc"     : step,
-			"mod_index"    : mod_idx,
-			"draw_func"    : draw,
-			"drawgui_func" : draw_gui,
+			"createfunc"	: create,
+			"stepfunc"		: step,
+			"mod_index"		: mod_idx,
+			"draw_func"		: draw,
+			"drawgui_func"	: draw_gui,
+			"alarm_functions": alarms_functions,
 			"cleanup_func" : cleanup,
 			"enable"       : false,
 		})
@@ -219,7 +221,7 @@ function __disable_mod(mod_index, error_message = ""){
 	__cleanup(mod_index);
 }
 
-function __exec(event_type_to_run, mod_index){
+function __exec(event_type_to_run, mod_index, alarm_index = noone){
 	var global_array = []
 	var hooks_array = []
 	var hooks_queue_array = []
@@ -233,7 +235,6 @@ function __exec(event_type_to_run, mod_index){
 	var saved_get_global = get_mod_global
 	var saved_queue_hook_register = riccyloader_queue_hook_register
 	var saved_queue_hook_unregister = riccyloader_queue_hook_unregister
-	//var saved_queue_asset_register = riccyloader_queue_asset_register
 	var saved_hooks_list = riccyloader_get_hooks_list
 	var saved_hook_apply = riccyloader_apply_hooks
 	
@@ -366,9 +367,53 @@ function __exec(event_type_to_run, mod_index){
 				}
 			}
 			break
+		case mod_execution_events.alarm_event:
+			try{
+				var alarm_temp_index = noone;
+				for (var _alarm_functions = 0; _alarm_functions < array_length(global.mods[mod_index].mod_id.alarm_functions); _alarm_functions++){
+					if global.mods[mod_index].mod_id.alarm_functions[_alarm_functions].index == alarm_index{
+						alarm_temp_index = _alarm_functions;
+						break;
+					}
+				}
+				
+				if (alarm_index == noone || alarm_temp_index == noone){
+					throw "Uhhhh, what the fuck?\nHow the fuck did you get alarms without a valid index?\nWhatever...";
+				}
+				
+				with (global.mods[mod_index].mod_id){
+					var func = global.mods[mod_index].alarms_functions[alarm_temp_index].mod_function
+					var _runner = str_to_runner(global.mods[mod_index].runtime)
+					if _runner == runners.gmlive{
+						if !live_snippet_call(func){
+							show_message(string("Mod \"{0}\" threw an error in the alarm {1} event, error:\n{2}\nmod disabled to mainain stability", global.mods[mod_index].name, i, live_result))
+							global.mods[mod_index].enabled = false;
+							__cleanup(mod_index)
+							return
+						}
+					}else if is_catspeak(func){
+						func();
+					}
+				}
+				break;
+		}catch(e){
+			// shit way to try & find out if error is .message or not
+			try{
+				var _err = string("Mod \"{0}\" threw an error in the alarm {1} event, error:\n{2}\nMod disabled to mainain stability", 
+					global.mods[mod_index].name, 
+					alarm_index, 
+					e)
+			}catch(hiiiiii){
+				var _err = string("Mod \"{0}\" threw an error in the alarm {1} event, error:\n{2}\nMod disabled to mainain stability", 
+					global.mods[mod_index].name, 
+					alarm_index, 
+					e.message)
+			}
+			__disable_mod(mod_index, _err)
 		}
 		#endregion
-		
+	}
+	
 	if !is_array(global.mods) || !array_equals(global.mods, global_array){ // assume somebody tampered with it
 		_riccyloader_trace("RiccyLoader: mods array modified!!")
 		if !is_array(global.mods)
@@ -416,45 +461,18 @@ function __exec(event_type_to_run, mod_index){
 	riccyloader_apply_hooks = saved_hook_apply
 	riccyloader_queue_hook_register = saved_queue_hook_register
 	riccyloader_queue_hook_unregister = saved_queue_hook_unregister
-	//riccyloader_queue_asset_register = saved_queue_asset_register
 	riccyloader_get_hooks_list = saved_hooks_list
 	
 	IS_SANDBOXXED = saved_is_sandboxxed
-	
-	for (var i = 0; i < array_length(global.mods[mod_index].alarms); i++;){
-		var val = global.mods[global.mod_index_processed].alarms[i]
-		global.mods[global.mod_index_processed].alarms[i]--;
-		val--;
-		if val == 0{
-			val = -1
-			global.mods[global.mod_index_processed].alarms[i] = val	
-			var _runner = str_to_runner(global.mods[mod_index].runtime)
-			if _runner == runners.gmlive{
-				if !live_snippet_call(global.mods[mod_index].alarms_functions[i]){
-					show_message(string("Mod \"{0}\" threw an error in the alarm {1} event, error:\n{2}\nmod disabled to mainain stability", global.mods[mod_index].name, i, live_result))
-					global.mods[mod_index].enabled = false;
-					__cleanup(mod_index)
-					return
-				}
-		
-			}else if is_catspeak(global.mods[mod_index].alarms_functions[i]){
-				try{
-					global.mods[mod_index].alarms_functions[i]()
-				} catch(e){
-					__disable_mod(string("Mod \"{0}\" threw an error in the alarm {1} event, error:\n{2}\nmod disabled to mainain stability", global.mods[mod_index].name, i, e.message))
-				}
-			}
-
-		}else if val <= -1{
-			val = -1
-			global.mods[global.mod_index_processed].alarms[i] = val	
-		}
-	}
 }
 
 function execute_mods_events(event_type_to_run, mod_index_temp){
 	global.mod_index_processed = mod_index_temp
-	__exec(event_type_to_run, mod_index_temp)
+	var alarm_index = noone;
+	if event_type_to_run == mod_execution_events.alarm_event && event_type == ev_alarm{
+		alarm_index = event_number
+	}
+	__exec(event_type_to_run, mod_index_temp, alarm_index)
 	global.mod_index_processed = noone
 }
 #endregion

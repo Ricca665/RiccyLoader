@@ -1,6 +1,7 @@
-if RICCYLOADER_TOGGLE_KEYBIND_FUNCTION() && RICCYLOADER_CAN_TOGGLE_FUNCTION()
-	toggle_modstate();
-
+if RICCYLOADER_TOGGLE_KEYBIND_FUNCTION() {
+	if RICCYLOADER_CAN_TOGGLE_FUNCTION() || state == mod_states.choosing
+		toggle_modstate();
+}
 switch state{
 	case mod_states.choosing:
 		var up_down = RICCYLOADER_MOVE_KEYBIND_FUNCTION_VERTICALLY();
