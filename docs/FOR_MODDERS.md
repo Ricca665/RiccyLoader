@@ -94,7 +94,7 @@ for example you can set the time for it in another event:
 ```gml
 alarm[N] = 60;
 ```
-And after 60 seconds the script attacked to alarmN will run
+And after 60 seconds the script attacked to "alarmN" will run
 
 # To be noted
 Now as you may know some older GameMaker versions may lack certain functions (for example room_get_info)
