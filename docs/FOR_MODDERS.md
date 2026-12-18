@@ -52,7 +52,7 @@ By default, almost every gamemaker function is exported and works as expected, o
 You can check it by simply doing
 ```gml
 if !RICCYLOADER_SECURE_MODE{ // only runs in non-secure enviroments
-    game_end(); 
+    game_end();              // this in non-secure enviroments would actually close the game
 }
 ```
 
