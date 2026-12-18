@@ -1,6 +1,4 @@
-#macro _RICCYLOADER_IS_WINDOWS os_type == os_windows
-
-if _RICCYLOADER_IS_WINDOWS{
+if os_type == os_windows{
 	// pretty hacky check
 	// so the reason why we check all files in system32 is because:
 	// - Why would somebody go to the extent of erasing almost every single system file just for this check to fail?

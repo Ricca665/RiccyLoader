@@ -258,6 +258,10 @@ function configure_gmlive_functions(){
 			return sprite_add_ext_error_setupfailed
 		})
 
+		live_variable_add("RICCYLOADER_SECURE_MODE*", function(){
+			return RICCYLOADER_SECURE_MODE
+		})
+
 		_riccyloader_trace("RiccyLoader: INDEXING OK For GMLIVE");
 	}
 }

@@ -267,3 +267,5 @@ try{
 	}
 	
 }
+
+_riccyloader_trace("Loaded polyfills successfully.");
